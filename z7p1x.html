@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Level 3</title>
+</head>
+<body style="background:black;color:#00ff00;text-align:center;">
+
+<h1>Systeem 3</h1>
+<p>Versleuteld bericht: khoor</p>
+
+<!-- Mini-puzzel om hint te ontgrendelen -->
+<p>Om de hint te zien, los deze kleine code op: Vul de 3e letter van 'puzzel' in:</p>
+<input type="text" id="mini3" placeholder="Typ hier je antwoord">
+<button onclick="unlockHint()">Check</button>
+
+<p id="hint" style="color:yellow;font-size:16px; display:none;">
+Hint: Elke letter is 3 stappen verschoven in het alfabet. Ontcijfer het.
+</p>
+
+<br><br>
+<button onclick="check()">ENTER</button>
+<button onclick="fake()">ALT</button>
+
+<script>
+function unlockHint(){
+    const answer = document.getElementById('mini3').value.toLowerCase();
+    if(answer === "z"){
+        document.getElementById('hint').style.display = 'block';
+    } else {
+        alert("Fout! Probeer opnieuw");
+    }
+}
+
+function check(){
+  let u = prompt("input:");
+  if(u && u.toLowerCase()==="hello"){
+    window.location.href="q8r2n.html";
+  } else {
+    window.location.href="deadend.html";
+  }
+}
+
+function fake(){
+  window.location.href="deadend.html";
+}
+</script>
+
+</body>
+</html>

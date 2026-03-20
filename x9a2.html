@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Level 1</title>
+</head>
+<body style="background:black;color:#00ff00;text-align:center;">
+
+<h1>Systeem 1</h1>
+<p>Decode deze code:</p>
+<p>VTI5c2RtVT0=</p>
+
+<!-- Mini-puzzel om hint te ontgrendelen -->
+<p>Om de hint te zien, los deze som op: 12 + 8 = ?</p>
+<input type="text" id="mini1" placeholder="Typ hier je antwoord">
+<button onclick="unlockHint()">Check</button>
+
+<!-- Hint eerst verborgen -->
+<p id="hint" style="color:yellow;font-size:16px; display:none;">
+Hint: Dit is een Base64 code. Gebruik een online Base64 decoder.
+</p>
+
+<br><br>
+<button onclick="check()">ENTER</button>
+<button onclick="fake()">ALT</button>
+
+<script>
+function unlockHint(){
+    const answer = document.getElementById('mini1').value;
+    if(answer === "20"){
+        document.getElementById('hint').style.display = 'block';
+    } else {
+        alert("Fout! Probeer opnieuw");
+    }
+}
+
+function check(){
+  let u = prompt("input:");
+  if(u && u.toLowerCase()==="solve"){
+    window.location.href="k3m9q.html";
+  } else {
+    window.location.href="deadend.html";
+  }
+}
+
+function fake(){
+  window.location.href="deadend.html";
+}
+</script>
+
+</body>
+</html>

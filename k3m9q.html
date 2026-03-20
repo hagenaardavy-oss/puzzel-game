@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Level 2</title>
+</head>
+<body style="background:black;color:#00ff00;text-align:center;">
+
+<h1>Systeem 2</h1>
+<p>Hex code:</p>
+<p>77696e</p>
+
+<!-- Mini-puzzel om hint te ontgrendelen -->
+<p>Om de hint te zien, vind het juiste woord: 'b' + 'i' + 'n' + 'g' = ?</p>
+<input type="text" id="mini2" placeholder="Typ hier je antwoord">
+<button onclick="unlockHint()">Check</button>
+
+<p id="hint" style="color:yellow;font-size:16px; display:none;">
+Hint: Dit is een hex code. Converteer hex naar letters om het antwoord te vinden.
+</p>
+
+<br><br>
+<button onclick="check()">ENTER</button>
+<button onclick="fake()">ALT</button>
+
+<script>
+function unlockHint(){
+    const answer = document.getElementById('mini2').value.toLowerCase();
+    if(answer === "bing"){
+        document.getElementById('hint').style.display = 'block';
+    } else {
+        alert("Fout! Probeer opnieuw");
+    }
+}
+
+function check(){
+  let u = prompt("input:");
+  if(u && u.toLowerCase()==="win"){
+    window.location.href="z7p1x.html";
+  } else {
+    window.location.href="deadend.html";
+  }
+}
+
+function fake(){
+  window.location.href="deadend.html";
+}
+</script>
+
+</body>
+</html>
